@@ -1,0 +1,29 @@
+{% extends "tasks/base.html" %}
+{% block title %}{% if is_edit %}Edit task{% else %}New task{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if is_edit %}Edit task{% else %}New task{% endif %}</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="field">
+    <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+    {{ form.title }}
+    {{ form.title.errors }}
+  </div>
+  <div class="field">
+    <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+    {{ form.description }}
+    {{ form.description.errors }}
+  </div>
+  <div class="field">
+    <label>{{ form.completed }} {{ form.completed.label }}</label>
+    {{ form.completed.errors }}
+  </div>
+  <button type="submit" class="btn">Save</button>
+  {% if is_edit %}
+    <a href="{% url 'tasks:detail' task.pk %}">Cancel</a>
+  {% else %}
+    <a href="{% url 'tasks:list' %}">Cancel</a>
+  {% endif %}
+</form>
+{% endblock %}

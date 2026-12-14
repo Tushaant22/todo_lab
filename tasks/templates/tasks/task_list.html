@@ -1,0 +1,26 @@
+{% extends "tasks/base.html" %}
+{% block title %}All tasks{% endblock %}
+{% block content %}
+<h1>All tasks</h1>
+{% if tasks %}
+<table>
+  <thead><tr><th>#</th><th>Title</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for task in tasks %}
+    <tr>
+      <td>{{ task.pk }}</td>
+      <td><a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a></td>
+      <td>{% if task.completed %}<span class="done">Completed</span>{% else %}<span class="pending">Pending</span>{% endif %}</td>
+      <td>{{ task.created_at|date:"M j, Y H:i" }}</td>
+      <td class="actions">
+        <a href="{% url 'tasks:update' task.pk %}">Edit</a>
+        <a href="{% url 'tasks:delete' task.pk %}">Delete</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No tasks yet. <a href="{% url 'tasks:create' %}">Add your first task</a>.</p>
+{% endif %}
+{% endblock %}
